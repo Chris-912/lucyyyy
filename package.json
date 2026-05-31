@@ -1,0 +1,15 @@
+{
+  "name": "lucy-gift-book",
+  "version": "1.0.0",
+  "description": "Turning-page love book with music and memories",
+  "main": "server/server.js",
+  "scripts": {
+    "start": "node server/server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "express": "^4.21.0"
+  }
+}

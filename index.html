@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>For Lucy — With Love</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/book.css" />
+</head>
+<body>
+  <div class="book-app">
+    <div class="book-stage" id="bookStage">
+
+      <!-- Page 1: Heart -->
+      <section class="book-page page-heart" data-page="1">
+        <div class="page-inner page-heart">
+          <div class="heart-scene">
+            <h1>For <span id="herName">Lucy</span></h1>
+            <p>Tap the heart to open our story</p>
+            <button type="button" class="heart-btn" id="heartBtn" aria-label="Open book">
+              <svg class="heart-icon" viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 21s-7-4.35-9-6.5C1.5 12.5 3 7.5 7 5.5 9.5 4 12 6 12 6s2.5-2 5-.5c4 2 5.5 7 4 9-2 2.15-9 6.5-9 6.5z"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+        <span class="page-num">1</span>
+      </section>
+
+      <!-- Page 2: Song + lyrics -->
+      <section class="book-page page-song" data-page="2">
+        <div class="page-inner">
+          <h2 class="song-title">Too Fast</h2>
+          <div class="lyrics-stage" id="lyricsStage" aria-live="polite"></div>
+          <p class="song-hint">Lyrics sync with the song — scroll down as they build up</p>
+        </div>
+        <span class="page-num">2</span>
+      </section>
+
+      <!-- Page 3: Memory wall -->
+      <section class="book-page page-collage-main" data-page="3">
+        <div class="page-inner collage-page-inner">
+          <h2 class="page-title">Our memory wall</h2>
+          <p class="collage-hint">Tap any photo — watch them fly in</p>
+          <div class="collage-showcase" id="collageMain"></div>
+        </div>
+        <span class="page-num">3</span>
+      </section>
+
+      <!-- Page 4: Apology -->
+      <section class="book-page" data-page="4">
+        <div class="page-inner">
+          <h2 class="page-title">I'm sorry</h2>
+          <div class="letter-body" id="apologyText"></div>
+        </div>
+        <span class="page-num">4</span>
+      </section>
+
+      <!-- Page 5: Promises -->
+      <section class="book-page" data-page="5">
+        <div class="page-inner">
+          <h2 class="page-title">My promises</h2>
+          <ul class="promises-list" id="promisesList"></ul>
+        </div>
+        <span class="page-num">5</span>
+      </section>
+
+      <!-- Page 6: Rock paper scissors -->
+      <section class="book-page" data-page="6">
+        <div class="page-inner">
+          <h2 class="page-title">Win me a secret</h2>
+          <p style="text-align:center;margin:0 0 1rem">Rock · Paper · Scissors — win once to unlock a hidden page</p>
+          <div class="rps-zone">
+            <div class="rps-buttons">
+              <button type="button" data-rps="rock" title="Rock">🪨</button>
+              <button type="button" data-rps="paper" title="Paper">📄</button>
+              <button type="button" data-rps="scissors" title="Scissors">✂️</button>
+            </div>
+            <p class="rps-result" id="rpsResult">Choose your move</p>
+            <p class="rps-wins" id="rpsWins">Wins: 0 / 1</p>
+          </div>
+        </div>
+        <span class="page-num">6</span>
+      </section>
+
+      <!-- Page 7: Secret cork board (hidden until win) -->
+      <section class="book-page page-collage-secret" data-page="7">
+        <div class="page-inner collage-page-inner">
+          <h2 class="page-title">Secret scrapbook <span class="secret-badge">SHH</span></h2>
+          <p class="collage-hint">Pinned just for you</p>
+          <div class="cork-board" id="collageSecret"></div>
+        </div>
+        <span class="page-num">7</span>
+      </section>
+
+      <!-- Page 8: Universe -->
+      <section class="book-page page-universe" data-page="8">
+        <canvas class="universe-canvas" id="starCanvas" aria-hidden="true"></canvas>
+        <div class="page-inner universe-content">
+          <h2>Our universe</h2>
+          <p class="universe-msg" id="universeMsg"></p>
+          <div class="universe-orbit" id="universeOrbit"></div>
+          <p style="font-family:system-ui,sans-serif;font-size:0.8rem;opacity:0.7">You are my favourite constellation 💙</p>
+        </div>
+        <span class="page-num">8</span>
+      </section>
+
+      <!-- Page 9: Treasure chest of love coupons -->
+      <section class="book-page page-treasure" data-page="9">
+        <div class="page-inner">
+          <h2 class="page-title">Open your gift</h2>
+          <p class="treasure-intro" id="treasureIntro"></p>
+          <div class="chest-scene" id="chestScene">
+            <button type="button" class="chest" id="openChest" aria-label="Open treasure chest">
+              <span class="chest-lid"></span>
+              <span class="chest-base"></span>
+              <span class="chest-lock">♥</span>
+              <span class="chest-label">Tap to open</span>
+            </button>
+            <div class="coupon-deck" id="couponDeck" aria-live="polite"></div>
+          </div>
+          <p class="treasure-foot">Flip each coupon — they're yours to redeem anytime.</p>
+        </div>
+        <span class="page-num">9</span>
+      </section>
+
+      <!-- Page 10: Summary -->
+      <section class="book-page" data-page="10">
+        <div class="page-inner">
+          <h2 class="page-title">Our journey</h2>
+          <ul class="summary-list" id="summaryList"></ul>
+          <p class="the-end">The End</p>
+        </div>
+        <span class="page-num">10</span>
+      </section>
+
+    </div>
+  </div>
+
+  <nav class="nav-bar" aria-label="Book navigation">
+    <button type="button" id="btnPrev" disabled>← Back</button>
+    <span class="music-pill" id="musicLabel">♪</span>
+    <button type="button" id="btnNext" disabled>Next →</button>
+  </nav>
+
+  <div class="toast" id="toast" role="status"></div>
+
+  <script src="js/config.js"></script>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
